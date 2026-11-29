@@ -10,7 +10,8 @@ A tiny, standalone Python desktop project. **Only three repository files**: `mai
 * Live score and game-over detection
 * Random 2 and 4 spawning
 * Keep playing after reaching 2048
-* Instant restart using the R keyboard shortcut
+* R keyboard shortcut to restart the game
+* Confirmation dialog to prevent accidental resets
 * New Game button
 * Minimalist desktop interface
 
@@ -37,6 +38,8 @@ Combine tiles to reach 2048, or keep playing to achieve a higher score.
 
 Press **R** or click **NEW GAME** to restart at any time.
 
+A confirmation dialog will appear before restarting to prevent accidental loss of progress. Select **Yes** to start a new game or **No** to continue playing.
+
 ## Controls
 
 | Key | Action |
@@ -45,6 +48,6 @@ Press **R** or click **NEW GAME** to restart at any time.
 | Down Arrow | Move tiles down |
 | Left Arrow | Move tiles left |
 | Right Arrow | Move tiles right |
-| R | Restart the game |
+| R | Open restart confirmation |
 
-Restarting clears the board, resets the score and spawns two new tiles.
+Confirming a restart clears the board, resets the score and spawns two new tiles. Cancelling preserves your current progress.
