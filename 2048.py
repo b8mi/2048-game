@@ -1,5 +1,6 @@
 import random
 import tkinter as tk
+from tkinter import messagebox
 
 BG = "#171923"
 COLORS = {
@@ -65,6 +66,7 @@ def has_moves(board):
 class Game2048:
     def __init__(self, root):
         self.root = root
+        self.confirming = False
 
         root.title("Pocket 2048")
         root.configure(bg=BG)
@@ -126,7 +128,7 @@ class Game2048:
         tk.Button(
             root,
             text="NEW GAME (R)",
-            command=self.reset,
+            command=self.confirm_restart,
             bg="#f5c55f",
             relief="flat"
         ).pack(pady=14)
@@ -134,6 +136,28 @@ class Game2048:
         root.bind("<KeyPress>", self.key_press)
 
         self.reset()
+
+    def confirm_restart(self):
+        if self.confirming:
+            return
+
+        self.confirming = True
+
+        try:
+            confirmed = messagebox.askyesno(
+                "Restart Game",
+                "Are you sure you want to restart?\n"
+                "Your current progress will be lost.",
+                parent=self.root,
+                default=messagebox.NO
+            )
+
+            if confirmed:
+                self.reset()
+
+        finally:
+            self.confirming = False
+            self.root.focus_set()
 
     def reset(self):
         self.board = [[0] * 4 for _ in range(4)]
@@ -160,8 +184,11 @@ class Game2048:
             self.board[r][c] = 4 if random.random() < 0.1 else 2
 
     def key_press(self, event):
+        if self.confirming:
+            return "break"
+
         if event.keysym.lower() == "r":
-            self.reset()
+            self.confirm_restart()
             return "break"
 
         if self.over or event.keysym not in (
