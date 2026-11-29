@@ -10,6 +10,9 @@ A tiny, standalone Python desktop project. **Only three repository files**: `mai
 * Live score and game-over detection
 * Random 2 and 4 spawning
 * Keep playing after reaching 2048
+* Instant restart using the R keyboard shortcut
+* New Game button
+* Minimalist desktop interface
 
 ## Requirements
 
@@ -30,5 +33,18 @@ On Windows, `py main.py` also works when the Python launcher is installed.
 
 Press the **arrow keys** to slide the number tiles. Matching numbers merge when they collide.
 
-## 
+Combine tiles to reach 2048, or keep playing to achieve a higher score.
 
+Press **R** or click **NEW GAME** to restart at any time.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| Up Arrow | Move tiles up |
+| Down Arrow | Move tiles down |
+| Left Arrow | Move tiles left |
+| Right Arrow | Move tiles right |
+| R | Restart the game |
+
+Restarting clears the board, resets the score and spawns two new tiles.
