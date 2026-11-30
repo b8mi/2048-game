@@ -1,11 +1,11 @@
+from tkinter import messagebox
+from pathlib import Path
+import tkinter as tk
 import json
 import random
-import tkinter as tk
-from pathlib import Path
-from tkinter import messagebox
 
-BG = "#171923"
 HIGH_SCORE_FILE = Path.home() / ".pocket_2048_highscore.json"
+BG = "#171923"
 
 COLORS = {
     0: "#293241", 2: "#e8e6dd", 4: "#e3d4b6",
